@@ -15,12 +15,19 @@ type Order = {
   profiles: { full_name: string } | null;
 };
 
+type OrderItem = {
+  quantity: number;
+  unit_price: number;
+  subtotal: number;
+  products: { name: string } | null;
+};
+
 export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  const [orderItems, setOrderItems] = useState<any[]>([]);
+  const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [isLoadingItems, setIsLoadingItems] = useState(false);
 
   useEffect(() => {
@@ -58,7 +65,7 @@ export default function OrdersPage() {
       .eq('order_id', order.id);
 
     if (!error && data) {
-      setOrderItems(data);
+      setOrderItems(data as unknown as OrderItem[]);
     } else {
       console.error("Error fetching order items:", error);
     }

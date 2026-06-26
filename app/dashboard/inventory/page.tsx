@@ -221,7 +221,7 @@ export default function InventoryPage() {
                 ) : filteredProducts.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
-                      No hay productos registrados. Haz clic en "Añadir Producto" para comenzar.
+                      No hay productos registrados. Haz clic en &quot;Añadir Producto&quot; para comenzar.
                     </td>
                   </tr>
                 ) : filteredProducts.map((item) => (

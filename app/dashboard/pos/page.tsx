@@ -7,12 +7,21 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/lib/supabase";
 
+type Product = {
+  id: string;
+  name: string;
+  price: number;
+  stock: number;
+  category?: string;
+  color?: string;
+};
+
 export default function POSPage() {
-  const [products, setProducts] = useState<any[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>(["Todos"]);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
-  const [cart, setCart] = useState<{product: any, quantity: number}[]>([]);
+  const [cart, setCart] = useState<{ product: Product; quantity: number }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [tenantId, setTenantId] = useState<string | null>(null);
@@ -80,7 +89,7 @@ export default function POSPage() {
   });
 
   // Cart logic
-  const addToCart = (product: any) => {
+  const addToCart = (product: Product) => {
     if (product.stock <= 0) {
       alert("Este producto está agotado.");
       return;
@@ -175,9 +184,9 @@ export default function POSPage() {
         fetchProducts(); // Refresh stock
       }, 3000);
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error en checkout:", error);
-      setCheckoutError(error.message || "Error al procesar la venta");
+      setCheckoutError(error instanceof Error ? error.message : "Error al procesar la venta");
       setTimeout(() => setCheckoutError(null), 5000);
     } finally {
       setIsCheckingOut(false);

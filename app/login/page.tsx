@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase";
-import { Store, Loader2, CheckCircle2, TrendingUp, Users, ShieldCheck } from "lucide-react";
+import { Store, Loader2, TrendingUp, Users, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
@@ -72,8 +71,8 @@ export default function LoginPage() {
         if (error) throw error;
         router.push("/dashboard");
       }
-    } catch (err: any) {
-      setError(err.message || "Ocurrió un error inesperado al intentar autenticarte.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Ocurrió un error inesperado al intentar autenticarte.");
     } finally {
       setIsLoading(false);
     }
@@ -179,7 +178,7 @@ export default function LoginPage() {
                     id="tenantName" 
                     placeholder="Ej. Mi Bodega Central" 
                     value={tenantName}
-                    onChange={(e: any) => setTenantName(e.target.value)}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setTenantName(e.target.value)}
                     className="bg-slate-900/50 border-slate-800 focus-visible:ring-primary rounded-xl h-11"
                   />
                 </div>
@@ -189,7 +188,7 @@ export default function LoginPage() {
                     id="fullName" 
                     placeholder="Juan Pérez" 
                     value={fullName}
-                    onChange={(e: any) => setFullName(e.target.value)}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setFullName(e.target.value)}
                     className="bg-slate-900/50 border-slate-800 focus-visible:ring-primary rounded-xl h-11"
                   />
                 </div>
@@ -204,7 +203,7 @@ export default function LoginPage() {
                   type="email" 
                   placeholder="admin@mitienda.com" 
                   value={email}
-                  onChange={(e: any) => setEmail(e.target.value)}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                   className="bg-slate-900/50 border-slate-800 focus-visible:ring-primary rounded-xl h-11"
                   required
                 />
@@ -223,7 +222,7 @@ export default function LoginPage() {
                   type="password"
                   placeholder="••••••••"
                   value={password}
-                  onChange={(e: any) => setPassword(e.target.value)}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                   className="bg-slate-900/50 border-slate-800 focus-visible:ring-primary rounded-xl h-11 text-lg"
                   required
                 />
